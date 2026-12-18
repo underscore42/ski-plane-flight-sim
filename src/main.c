@@ -204,7 +204,7 @@ static void fmt_time(char *b, u32 fr) {
     b[5] = 0;
 }
 
-static const char *stage_text[] = {
+static const char * const stage_text[] = {
     "TAKE OFF", "LAND ON THE GLACIER", "TAKE OFF DOWNHILL", "ROUND AORAKI", "LAND AT AERODROME", "FLIGHT COMPLETE"
 };
 
@@ -903,7 +903,7 @@ void main(void) {
         sfx_flush();
         el = (u8)(now - vb);
         vb = now;
-        if (el > 6) el = 6;
+        if (el > 30) el = 30;          /* catch up fully: a slow frame must not slow the physics */
         frames++; vb_acc = (u8)(vb_acc + el);
         if (vb_acc >= 60) { fps = frames; frames = 0; vb_acc = (u8)(vb_acc - 60); }
 

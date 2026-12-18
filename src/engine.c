@@ -20,10 +20,10 @@
 s32 cam_x, cam_z;
 s16 cam_y;
 s16 cm[9];
-u8  eng_hz = 44;
-u8  eng_f = 100;
+u8  eng_hz;                           /* set by the game before eng_init() */
+u8  eng_f;
 u16 st_poly, st_span;
-u8  box_c0 = 255, box_c1, box_r0, box_r1;   /* cells shown with palette + 4 */
+u8  box_c0, box_c1, box_r0, box_r1;   /* box_c0 = 255 (none) in eng_init() */   /* cells shown with palette + 4 */
 
 static u16 tile_base[2];
 static u8  back;
@@ -96,6 +96,7 @@ void mat_mul(s16 *o, const s16 *a, const s16 *b) {
 /* ---- banks -------------------------------------------------------------- */
 void eng_init(u16 tile_a, u16 tile_b, const u8 *row_pal, const u16 *unused) {
     (void)unused;
+    box_c0 = 255;
     tile_base[0] = tile_a; tile_base[1] = tile_b;
     rpal = row_pal;
     back = 1;
