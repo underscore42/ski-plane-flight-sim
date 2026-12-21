@@ -94,9 +94,17 @@ void mat_mul(s16 *o, const s16 *a, const s16 *b) {
 }
 
 /* ---- banks -------------------------------------------------------------- */
+/* draw mode, for profiling (cycled in flight with B + Option):
+   0 FILL  everything, as normal
+   1 WIRE  polygon outlines only: edges walked, 2 pixels a row plus top and bottom rows
+   2 EDGE  edges walked, nothing written
+   3 XFRM  transform, project, clip and cull only: no edge walk, no pixels */
+u8 eng_mode;
+
 void eng_init(u16 tile_a, u16 tile_b, const u8 *row_pal, const u16 *unused) {
     (void)unused;
     box_c0 = 255;
+    eng_mode = 0;
     tile_base[0] = tile_a; tile_base[1] = tile_b;
     rpal = row_pal;
     back = 1;
@@ -351,6 +359,7 @@ u8 eng_poly(VX **p, u8 n, u8 col, u8 cull) {
         }
         if (ar <= 0) return 0;
     }
+    if (eng_mode == 3) { st_poly++; return 1; }
     r0 = ceil4((s32)ymin - 2);
     if (r0 < 0) r0 = 0;
     r1 = floor4((s32)ymax - 3);
@@ -373,7 +382,11 @@ u8 eng_poly(VX **p, u8 n, u8 col, u8 cull) {
         c0 = (s16)((s32)((u32)(a - 512 + XB + 1023) >> 10) - (XB >> 10));
         c1 = (s16)((s32)((u32)(b - 512 + XB + 1023) >> 10) - (XB >> 10) - 1);
         if (c0 > c1) continue;
-        eng_span((u8)r, c0, c1, col);
+        if (eng_mode == 0 || (eng_mode == 1 && (r == r0 || r == r1))) eng_span((u8)r, c0, c1, col);
+        else if (eng_mode == 1) {
+            eng_span((u8)r, c0, c0, col);
+            if (c1 != c0) eng_span((u8)r, c1, c1, col);
+        }
     }
     return 1;
 }

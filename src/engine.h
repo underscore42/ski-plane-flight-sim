@@ -41,7 +41,8 @@ extern u8  eng_f;             /* focal length, pixels (KT table is built for it)
 
 /* per-frame counters, for the FPS/CPU readout and the PC sim */
 extern u16 st_poly, st_span;
-extern u8  eng_sort;          /* 1: eng_model depth-sorts its faces (non-convex models) */
+extern u8  eng_sort;
+extern u8  eng_mode;          /* 0 FILL, 1 WIRE, 2 EDGE, 3 XFRM: profiling, see engine.c */          /* 1: eng_model depth-sorts its faces (non-convex models) */
 extern u8  box_c0, box_c1, box_r0, box_r1;   /* cells shown with palette + 4; box_c0 = 255 for none */
 
 s16  isin(u16 a);

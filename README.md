@@ -29,9 +29,26 @@ Run dry and you're gliding: flying is just falling and missing the ground.
 | Left / Right | Roll (bank to turn) | Steer (needs power or speed) |
 | Down / Up | Pull up / push down | Down lifts off once fast enough |
 | Option | Chase, cockpit, map | Chase, cockpit, map |
+| B + Option | Draw mode: FILL, WIRE, EDGE, XFRM | Draw mode |
 
 A landing needs a gentle descent (under about 900 ft/min), wings level, a
 touchdown under 80 kt, and either a strip or flat ground. Anything else crashes.
+
+## Draw modes (wireframe)
+
+Hold **B** and press **Option** in flight to cycle the draw mode. It shows on
+the bottom HUD line in place of TIME.
+
+| Mode | What's drawn |
+|---|---|
+| FILL | Normal |
+| WIRE | Polygon outlines only |
+| EDGE | Edges worked out, no pixels written |
+| XFRM | The 3D maths only: transform, project, clip, cull. No polygons drawn |
+
+Comparing the frame rate across the modes shows where the time goes: on the
+same engine in KNS : GPR, the PC sim puts it at about 53% transform and
+projection, 32% edge walking and 15% writing pixels.
 
 ## How it works
 

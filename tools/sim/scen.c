@@ -21,9 +21,11 @@ static void init(void) {
             nplan++; } }
 }
 int scenario_frame(int vb) { return vb == want || (every && vb % every == 0); }
+extern u8 eng_mode;
 void scenario_tick(int vb) {
     char b[512];
     init();
+    if (getenv("DRAWMODE")) eng_mode = (u8)atoi(getenv("DRAWMODE"));
     if (nshots) {
         if (shot_i < 0 && vb > 20) { shot_i = 0; shot_at = vb; }
         if (shot_i >= 0 && vb == shot_at) { int *s = shots[shot_i]; if (s[6] >= 10) dbg_place_site(s[6] - 10); else { dbg_place(s[0], s[1], s[2], s[3], s[4], s[5], s[6]); if (env("SPEED", 0)) { extern void dbg_speed(int); dbg_speed(env("SPEED", 0)); } } want = vb + env("WAIT", 40); }

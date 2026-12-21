@@ -61,6 +61,7 @@ static s16 sink;                      /* extra vertical, Q12/frame */
 static u8  thr, ground, view, crashed, stage, done_flag, title, refuel_t;
 static u16 crash_t, msg_t, stop_t;
 static u32 flight_fr, best_fr;
+static const char * const DRAW_NAME[4] = { "FILL", "WIRE", "EDGE", "XFRM" };
 static u8  fps, frames, vb_acc;
 static u16 last_touch;               /* fpm at the last touchdown */
 static u16 fuel;                     /* 0..FUEL_FULL */
@@ -305,7 +306,8 @@ static void hud(void) {
     else if (ground && sp == 0) put_text(7, 16, "STOPPED", PAL_HUD);
     /* time and fps */
     fmt_time(n, flight_fr);
-    put_text(1, 17, "TIME", PAL_HUD);
+    if (eng_mode) put_text(1, 17, DRAW_NAME[eng_mode], PAL_HUDY);   /* draw mode in place of TIME */
+    else put_text(1, 17, "TIME", PAL_HUD);
     put_text(6, 17, n, PAL_HUD);
     put_num(n, fps, 2);
     put_text(13, 17, "FPS", PAL_HUD);
@@ -919,9 +921,14 @@ void main(void) {
             continue;
         }
         if (press & J_OPTION) {
-            view++;
-            if (view > 2) view = 0;
-            map_drawn = 0;                 /* the 3D views overwrite both banks */
+            if (pad & J_B) {
+                /* B + Option: cycle the draw mode (profiling) */
+                eng_mode = (u8)((eng_mode + 1) & 3);
+            } else {
+                view++;
+                if (view > 2) view = 0;
+                map_drawn = 0;             /* the 3D views overwrite both banks */
+            }
             sfx(SFX_MOVE);
         }
         for (i = 0; i < el; i++) {
