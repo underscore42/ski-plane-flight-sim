@@ -50,6 +50,10 @@ Comparing the frame rate across the modes shows where the time goes: on the
 same engine in KNS : GPR, the PC sim puts it at about 53% transform and
 projection, 32% edge walking and 15% writing pixels.
 
+![wireframe](screenshots/ski-wireframe.jpg)
+
+*Screenshot from the real ROM in an emulator.*
+
 ## How it works
 
 `src/engine.c` is a flat-shaded polygon engine (to be shared with the
